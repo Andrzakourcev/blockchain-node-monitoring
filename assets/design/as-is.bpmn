@@ -1,0 +1,281 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="As_Definitions" targetNamespace="https://example.org/blockchain-node-monitoring/bpmn">
+  <bpmn:process id="As_Process" name="AS-IS — ручное развёртывание и сопровождение узла" isExecutable="false">
+    <bpmn:laneSet id="As_LaneSet">
+      <bpmn:lane id="As_admin" name="Администратор">
+        <bpmn:flowNodeRef>As_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_choose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_manual</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_verify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_ok</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_failure</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_failend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_timer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_request</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_compare</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_incident</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_diagnose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_end</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_successend</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="As_tools" name="Сервер и отдельные инструменты">
+        <bpmn:flowNodeRef>As_execute</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>As_read</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="As_start" name="Запрос на операцию">
+      <bpmn:outgoing>As_flow1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="As_choose" name="Выбрать операцию и параметры">
+      <bpmn:incoming>As_flow1</bpmn:incoming>
+      <bpmn:outgoing>As_flow2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="As_manual" name="Подготовить конфиги, команды и проверки">
+      <bpmn:incoming>As_flow2</bpmn:incoming>
+      <bpmn:outgoing>As_flow3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="As_execute" name="Выполнить команды установки / обновления / подключения мониторинга">
+      <bpmn:incoming>As_flow3</bpmn:incoming>
+      <bpmn:outgoing>As_flow4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="As_verify" name="Проверить запуск, RPC и настройки мониторинга">
+      <bpmn:incoming>As_flow4</bpmn:incoming>
+      <bpmn:outgoing>As_flow5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="As_ok" name="Операция успешна?" gatewayDirection="Diverging">
+      <bpmn:incoming>As_flow5</bpmn:incoming>
+      <bpmn:outgoing>As_flow6</bpmn:outgoing>
+      <bpmn:outgoing>As_flow15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="As_failure" name="Разобрать ошибку операции">
+      <bpmn:incoming>As_flow6</bpmn:incoming>
+      <bpmn:outgoing>As_flow7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="As_failend" name="Операция не завершена">
+      <bpmn:incoming>As_flow7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="As_timer" name="Наступил срок ручной проверки">
+      <bpmn:outgoing>As_flow8</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="As_timer_def">
+        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">${manual_check_cycle}</bpmn:timeCycle>
+      </bpmn:timerEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:userTask id="As_request" name="Вручную запросить локальные и публичные данные, ресурсы и логи">
+      <bpmn:incoming>As_flow8</bpmn:incoming>
+      <bpmn:outgoing>As_flow9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="As_read" name="Вернуть результаты RPC, API и проверок">
+      <bpmn:incoming>As_flow9</bpmn:incoming>
+      <bpmn:outgoing>As_flow10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="As_compare" name="Проверить актуальность, сравнить высоты и оценить состояние">
+      <bpmn:incoming>As_flow10</bpmn:incoming>
+      <bpmn:outgoing>As_flow11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="As_incident" name="Сбой или нет данных?" gatewayDirection="Diverging">
+      <bpmn:incoming>As_flow11</bpmn:incoming>
+      <bpmn:outgoing>As_flow12</bpmn:outgoing>
+      <bpmn:outgoing>As_flow13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="As_diagnose" name="Диагностировать проблему, зафиксировать результат и принять меры">
+      <bpmn:incoming>As_flow12</bpmn:incoming>
+      <bpmn:outgoing>As_flow14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="As_join" gatewayDirection="Converging">
+      <bpmn:incoming>As_flow13</bpmn:incoming>
+      <bpmn:incoming>As_flow14</bpmn:incoming>
+      <bpmn:outgoing>As_flow16</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="As_end" name="Цикл проверки завершён">
+      <bpmn:incoming>As_flow16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="As_successend" name="Операция завершена">
+      <bpmn:incoming>As_flow15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="As_flow1" sourceRef="As_start" targetRef="As_choose" />
+    <bpmn:sequenceFlow id="As_flow2" sourceRef="As_choose" targetRef="As_manual" />
+    <bpmn:sequenceFlow id="As_flow3" sourceRef="As_manual" targetRef="As_execute" />
+    <bpmn:sequenceFlow id="As_flow4" sourceRef="As_execute" targetRef="As_verify" />
+    <bpmn:sequenceFlow id="As_flow5" sourceRef="As_verify" targetRef="As_ok" />
+    <bpmn:sequenceFlow id="As_flow6" sourceRef="As_ok" targetRef="As_failure" name="Нет" />
+    <bpmn:sequenceFlow id="As_flow7" sourceRef="As_failure" targetRef="As_failend" />
+    <bpmn:sequenceFlow id="As_flow8" sourceRef="As_timer" targetRef="As_request" />
+    <bpmn:sequenceFlow id="As_flow9" sourceRef="As_request" targetRef="As_read" />
+    <bpmn:sequenceFlow id="As_flow10" sourceRef="As_read" targetRef="As_compare" />
+    <bpmn:sequenceFlow id="As_flow11" sourceRef="As_compare" targetRef="As_incident" />
+    <bpmn:sequenceFlow id="As_flow12" sourceRef="As_incident" targetRef="As_diagnose" name="Да" />
+    <bpmn:sequenceFlow id="As_flow13" sourceRef="As_incident" targetRef="As_join" name="Нет" />
+    <bpmn:sequenceFlow id="As_flow14" sourceRef="As_diagnose" targetRef="As_join" />
+    <bpmn:sequenceFlow id="As_flow15" sourceRef="As_ok" targetRef="As_successend" name="Да" />
+    <bpmn:sequenceFlow id="As_flow16" sourceRef="As_join" targetRef="As_end" />
+  </bpmn:process>
+  <bpmn:collaboration id="As_Collaboration">
+    <bpmn:participant id="As_Pool" name="Развёртывание и сопровождение" processRef="As_Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="As_Diagram">
+    <bpmndi:BPMNPlane id="As_Plane" bpmnElement="As_Collaboration">
+      <bpmndi:BPMNShape id="As_Pool_di" bpmnElement="As_Pool" isHorizontal="false">
+        <dc:Bounds x="20" y="77" width="1120" height="1290" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_admin_di" bpmnElement="As_admin" isHorizontal="false">
+        <dc:Bounds x="20" y="102" width="590" height="1265" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_tools_di" bpmnElement="As_tools" isHorizontal="false">
+        <dc:Bounds x="610" y="102" width="530" height="1265" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_start_di" bpmnElement="As_start">
+        <dc:Bounds x="391.0" y="123.0" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="438" y="132" width="188" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_choose_di" bpmnElement="As_choose">
+        <dc:Bounds x="290.0" y="185.0" width="240" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_manual_di" bpmnElement="As_manual">
+        <dc:Bounds x="290.0" y="285.0" width="240" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_execute_di" bpmnElement="As_execute">
+        <dc:Bounds x="730.0" y="278.0" width="240" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_verify_di" bpmnElement="As_verify">
+        <dc:Bounds x="290.0" y="385.0" width="240" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_ok_di" bpmnElement="As_ok" isMarkerVisible="true">
+        <dc:Bounds x="384.0" y="484.0" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="226" y="458" width="188" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_failure_di" bpmnElement="As_failure">
+        <dc:Bounds x="55.0" y="475.0" width="180" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_failend_di" bpmnElement="As_failend">
+        <dc:Bounds x="126.0" y="571.0" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="51" y="609" width="188" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_timer_di" bpmnElement="As_timer">
+        <dc:Bounds x="391.0" y="641.0" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="421" y="642" width="188" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_request_di" bpmnElement="As_request">
+        <dc:Bounds x="290.0" y="684.0" width="240" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_read_di" bpmnElement="As_read">
+        <dc:Bounds x="730.0" y="690.0" width="240" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_compare_di" bpmnElement="As_compare">
+        <dc:Bounds x="290.0" y="789.0" width="240" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_incident_di" bpmnElement="As_incident" isMarkerVisible="true">
+        <dc:Bounds x="384.0" y="909.0" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="226" y="891" width="188" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_diagnose_di" bpmnElement="As_diagnose">
+        <dc:Bounds x="290.0" y="999.0" width="240" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_join_di" bpmnElement="As_join" isMarkerVisible="true">
+        <dc:Bounds x="384.0" y="1114.0" width="52" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_end_di" bpmnElement="As_end">
+        <dc:Bounds x="391.0" y="1231.0" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="316" y="1271" width="188" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="As_successend_di" bpmnElement="As_successend">
+        <dc:Bounds x="391.0" y="571.0" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="316" y="609" width="188" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="As_flow1_di" bpmnElement="As_flow1">
+        <di:waypoint x="410" y="161" />
+        <di:waypoint x="410" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow2_di" bpmnElement="As_flow2">
+        <di:waypoint x="410" y="255" />
+        <di:waypoint x="410" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow3_di" bpmnElement="As_flow3">
+        <di:waypoint x="530" y="320" />
+        <di:waypoint x="730" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow4_di" bpmnElement="As_flow4">
+        <di:waypoint x="850" y="362" />
+        <di:waypoint x="850" y="420" />
+        <di:waypoint x="530" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow5_di" bpmnElement="As_flow5">
+        <di:waypoint x="410" y="455" />
+        <di:waypoint x="410" y="484" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow6_di" bpmnElement="As_flow6">
+        <di:waypoint x="384" y="510" />
+        <di:waypoint x="235" y="510" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="252" y="485" width="36" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow7_di" bpmnElement="As_flow7">
+        <di:waypoint x="145" y="545" />
+        <di:waypoint x="145" y="571" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow8_di" bpmnElement="As_flow8">
+        <di:waypoint x="410" y="679" />
+        <di:waypoint x="410" y="684" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow9_di" bpmnElement="As_flow9">
+        <di:waypoint x="530" y="725" />
+        <di:waypoint x="730" y="725" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow10_di" bpmnElement="As_flow10">
+        <di:waypoint x="850" y="760" />
+        <di:waypoint x="850" y="830" />
+        <di:waypoint x="530" y="830" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow11_di" bpmnElement="As_flow11">
+        <di:waypoint x="410" y="871" />
+        <di:waypoint x="410" y="909" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow12_di" bpmnElement="As_flow12">
+        <di:waypoint x="410" y="961" />
+        <di:waypoint x="410" y="999" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="410" y="967" width="36" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow13_di" bpmnElement="As_flow13">
+        <di:waypoint x="436" y="935" />
+        <di:waypoint x="570" y="935" />
+        <di:waypoint x="570" y="1140" />
+        <di:waypoint x="436" y="1140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="491" y="906" width="36" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow14_di" bpmnElement="As_flow14">
+        <di:waypoint x="410" y="1081" />
+        <di:waypoint x="410" y="1114" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow15_di" bpmnElement="As_flow15">
+        <di:waypoint x="410" y="536" />
+        <di:waypoint x="410" y="571" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="415" y="542" width="36" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="As_flow16_di" bpmnElement="As_flow16">
+        <di:waypoint x="410" y="1166" />
+        <di:waypoint x="410" y="1231" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

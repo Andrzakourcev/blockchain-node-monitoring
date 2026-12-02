@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1390" viewBox="0 0 1160 1390">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#34485b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="580" y="30" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#183047">
+<tspan x="580" dy="0">TO-BE — автоматизированное развёртывание и сопровождение узла</tspan>
+</text>
+<text x="580" y="54" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#51667a">
+<tspan x="580" dy="0">BPMN 2.0 • независимые сценарии эксплуатации • проектная модель</tspan>
+</text>
+<rect x="20" y="77" width="1120" height="1290" fill="white" stroke="#34485b" stroke-width="1.5"/>
+<rect x="20" y="77" width="1120" height="25" fill="#e2e8f0" stroke="#34485b"/>
+<rect x="20" y="102" width="590" height="1265" fill="#f8fafc" stroke="#34485b"/>
+<rect x="610" y="102" width="530" height="1265" fill="#f1f5f9" stroke="#34485b"/>
+<text x="580" y="94" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#183047">
+<tspan x="580" dy="0">Развёртывание и сопровождение</tspan>
+</text>
+<text x="130" y="124" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#183047">
+<tspan x="130" dy="0">Администратор</tspan>
+</text>
+<text x="625" y="124" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#183047">
+<tspan x="625" dy="0">Средства автоматизации и мониторинга</tspan>
+</text>
+<path d="M20 631 H1140" stroke="#8094a6" stroke-dasharray="5 4"/>
+<text x="32" y="649" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#183047">
+<tspan x="32" dy="0">Периодическая проверка</tspan>
+</text>
+<polyline points="410,161 410,185" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="410,255 410,285" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="530,320 730,320" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="850,362 850,379" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="850,461 850,484" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="824,510 530,510" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="656" y="479" width="38" height="18" fill="#fff" rx="3"/>
+<text x="675" y="492" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#183047">
+<tspan x="675" dy="0">Нет</tspan>
+</text>
+<polyline points="410,545 410,571" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="850,679 850,684" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="850,766 850,789" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="850,871 850,909" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="850,961 850,999" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="851" y="966" width="38" height="18" fill="#fff" rx="3"/>
+<text x="870" y="979" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#183047">
+<tspan x="870" dy="0">Да</tspan>
+</text>
+<polyline points="876,935 1040,935 1040,1140 876,1140" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="931" y="904" width="38" height="18" fill="#fff" rx="3"/>
+<text x="950" y="917" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#183047">
+<tspan x="950" dy="0">Нет</tspan>
+</text>
+<polyline points="730,1040 530,1040" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="410,1081 410,1140 824,1140" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="850,536 850,571" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="854" y="541" width="38" height="18" fill="#fff" rx="3"/>
+<text x="873" y="554" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#183047">
+<tspan x="873" dy="0">Да</tspan>
+</text>
+<polyline points="850,1166 850,1231" fill="none" stroke="#34485b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="410" cy="142" r="19" stroke="#34485b" stroke-width="1.7" fill="white"/>
+<text x="532" y="146" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" fill="#183047">
+<tspan x="532" dy="0">Запрос на операцию</tspan>
+</text>
+<rect x="290.0" y="185.0" width="240" height="70" rx="9" fill="#ffffff" stroke="#34485b" stroke-width="1.7"/>
+<circle cx="303.0" cy="195.0" r="3" fill="none" stroke="#34485b"/><path d="M298.0 204.0 q0 -8 5 -8 q5 0 5 8" fill="none" stroke="#34485b"/>
+<text x="410" y="216.5" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#183047">
+<tspan x="410" dy="0">Выбрать узел, операцию</tspan>
+<tspan x="410" dy="17">и параметры в Inventory</tspan>
+</text>
+<rect x="290.0" y="285.0" width="240" height="70" rx="9" fill="#ffffff" stroke="#34485b" stroke-width="1.7"/>
+<circle cx="303.0" cy="295.0" r="3" fill="none" stroke="#34485b"/><path d="M298.0 304.0 q0 -8 5 -8 q5 0 5 8" fill="none" stroke="#34485b"/>
+<text x="410" y="316.5" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#183047">
+<tspan x="410" dy="0">Запустить нужный playbook</tspan>
+<tspan x="410" dy="17">или комплексный site.yml</tspan>
+</text>
+<rect x="730.0" y="278.0" width="240" height="84" rx="9" fill="#e7f0fa" stroke="#34485b" stroke-width="1.7"/>
+<g transform="translate(743.0 291.0)"><circle r="5" stroke="#34485b" fill="none"/><circle r="1.6" fill="#34485b"/><path d="M0 -8V-5 M0 5V8 M-8 0H-5 M5 0H8 M-5.7 -5.7L-3.5 -3.5 M5.7 5.7L3.5 3.5 M-5.7 5.7L-3.5 3.5 M5.7 -5.7L3.5 -3.5" stroke="#34485b" stroke-width="1.5"/></g>
+<text x="850" y="308.0" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#183047">
+<tspan x="850" dy="0">Развернуть / обновить</tspan>
+<tspan x="850" dy="17">узел или компонент;</tspan>
+<tspan x="850" dy="17">либо зарегистрировать узел</tspan>
+</text>
+<rect x="730.0" y="379.0" width="240" height="82" rx="9" fill="#e7f0fa" stroke="#34485b" stroke-width="1.7"/>
+<g transform="translate(743.0 392.0)"><circle r="5" stroke="#34485b" fill="none"/><circle r="1.6" fill="#34485b"/><path d="M0 -8V-5 M0 5V8 M-8 0H-5 M5 0H8 M-5.7 -5.7L-3.5 -3.5 M5.7 5.7L3.5 3.5 M-5.7 5.7L-3.5 3.5 M5.7 -5.7L3.5 -3.5" stroke="#34485b" stroke-width="1.5"/></g>
+<text x="850" y="408.0" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#183047">
+<tspan x="850" dy="0">Проверить результат, RPC</tspan>
+<tspan x="850" dy="17">и регистрацию мониторинга</tspan>
+<tspan x="850" dy="17">если применимо</tspan>
+</text>
+<path d="M850 484L876 510L850 536L824 510Z" stroke="#34485b" stroke-width="1.6" fill="#fff4d8"/><path d="M841 501L859 519 M859 501L841 519" stroke="#34485b" stroke-width="2.5"/>
+<text x="760" y="472" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" fill="#183047">
+<tspan x="760" dy="0">Операция</tspan>
+<tspan x="760" dy="15">успешна?</tspan>
+</text>
+<rect x="290.0" y="475.0" width="240" height="70" rx="9" fill="#ffffff" stroke="#34485b" stroke-width="1.7"/>
+<circle cx="303.0" cy="485.0" r="3" fill="none" stroke="#34485b"/><path d="M298.0 494.0 q0 -8 5 -8 q5 0 5 8" fill="none" stroke="#34485b"/>
+<text x="410" y="506.5" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#183047">
+<tspan x="410" dy="0">Получить отчёт об ошибке</tspan>
+<tspan x="410" dy="17">и выполнить диагностику</tspan>
+</text>
+<circle cx="410" cy="590" r="19" stroke="#34485b" stroke-width="3.6" fill="white"/>
+<text x="410" y="623" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" fill="#183047">
+<tspan x="410" dy="0">Операция не завершена</tspan>
+</text>
+<circle cx="850" cy="660" r="19" stroke="#34485b" stroke-width="1.7" fill="white"/>
+<circle cx="850" cy="660" r="10" stroke="#34485b" fill="none"/><path d="M850 653 V660 L855 663" stroke="#34485b" fill="none"/>
+<text x="955" y="656" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" fill="#183047">
+<tspan x="955" dy="0">Очередной цикл</tspan>
+<tspan x="955" dy="15">мониторинга</tspan>
+</text>
+<rect x="730.0" y="684.0" width="240" height="82" rx="9" fill="#e7f0fa" stroke="#34485b" stroke-width="1.7"/>
+<g transform="translate(743.0 697.0)"><circle r="5" stroke="#34485b" fill="none"/><circle r="1.6" fill="#34485b"/><path d="M0 -8V-5 M0 5V8 M-8 0H-5 M5 0H8 M-5.7 -5.7L-3.5 -3.5 M5.7 5.7L3.5 3.5 M-5.7 5.7L-3.5 3.5 M5.7 -5.7L3.5 -3.5" stroke="#34485b" stroke-width="1.5"/></g>
+<text x="850" y="713.0" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#183047">
+<tspan x="850" dy="0">Опросить узлы и публичные</tspan>
+<tspan x="850" dy="17">источники; собрать метрики</tspan>
+<tspan x="850" dy="17">и журналы</tspan>
+</text>
+<rect x="730.0" y="789.0" width="240" height="82" rx="9" fill="#e7f0fa" stroke="#34485b" stroke-width="1.7"/>
+<g transform="translate(743.0 802.0)"><circle r="5" stroke="#34485b" fill="none"/><circle r="1.6" fill="#34485b"/><path d="M0 -8V-5 M0 5V8 M-8 0H-5 M5 0H8 M-5.7 -5.7L-3.5 -3.5 M5.7 5.7L3.5 3.5 M-5.7 5.7L-3.5 3.5 M5.7 -5.7L3.5 -3.5" stroke="#34485b" stroke-width="1.5"/></g>
+<text x="850" y="818.0" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#183047">
+<tspan x="850" dy="0">Проверить эталон, lag,</tspan>
+<tspan x="850" dy="17">RPC, пиры, ресурсы;</tspan>
+<tspan x="850" dy="17">оценить правила</tspan>
+</text>
+<path d="M850 909L876 935L850 961L824 935Z" stroke="#34485b" stroke-width="1.6" fill="#fff4d8"/><path d="M841 926L859 944 M859 926L841 944" stroke="#34485b" stroke-width="2.5"/>
+<text x="760" y="905" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" fill="#183047">
+<tspan x="760" dy="0">Требуется</tspan>
+<tspan x="760" dy="15">уведомление?</tspan>
+</text>
+<rect x="730.0" y="999.0" width="240" height="82" rx="9" fill="#e7f0fa" stroke="#34485b" stroke-width="1.7"/>
+<g transform="translate(743.0 1012.0)"><circle r="5" stroke="#34485b" fill="none"/><circle r="1.6" fill="#34485b"/><path d="M0 -8V-5 M0 5V8 M-8 0H-5 M5 0H8 M-5.7 -5.7L-3.5 -3.5 M5.7 5.7L3.5 3.5 M-5.7 5.7L-3.5 3.5 M5.7 -5.7L3.5 -3.5" stroke="#34485b" stroke-width="1.5"/></g>
+<text x="850" y="1028.0" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#183047">
+<tspan x="850" dy="0">Передать оповещение</tspan>
+<tspan x="850" dy="17">в Telegram через</tspan>
+<tspan x="850" dy="17">Alertmanager</tspan>
+</text>
+<rect x="290.0" y="999.0" width="240" height="82" rx="9" fill="#ffffff" stroke="#34485b" stroke-width="1.7"/>
+<circle cx="303.0" cy="1009.0" r="3" fill="none" stroke="#34485b"/><path d="M298.0 1018.0 q0 -8 5 -8 q5 0 5 8" fill="none" stroke="#34485b"/>
+<text x="410" y="1036.5" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#183047">
+<tspan x="410" dy="0">При получении уведомления:</tspan>
+<tspan x="410" dy="17">диагностика и принятие мер</tspan>
+</text>
+<path d="M850 1114L876 1140L850 1166L824 1140Z" stroke="#34485b" stroke-width="1.6" fill="#fff4d8"/><path d="M841 1131L859 1149 M859 1131L841 1149" stroke="#34485b" stroke-width="2.5"/>
+<circle cx="850" cy="1250" r="19" stroke="#34485b" stroke-width="3.6" fill="white"/>
+<text x="850" y="1285" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" fill="#183047">
+<tspan x="850" dy="0">Цикл проверки завершён</tspan>
+</text>
+<circle cx="850" cy="590" r="19" stroke="#34485b" stroke-width="3.6" fill="white"/>
+<text x="850" y="623" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" fill="#183047">
+<tspan x="850" dy="0">Операция завершена</tspan>
+</text>
+</svg>
