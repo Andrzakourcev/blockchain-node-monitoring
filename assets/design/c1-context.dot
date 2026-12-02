@@ -1,0 +1,18 @@
+digraph C1 {
+ graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.65, labelloc=t, label="C1 — Контекст системы\nАвтоматизированное развёртывание и мониторинг блокчейн-узлов", fontsize=20, fontname="DejaVu Sans"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12", color="#667085", fillcolor="#f0f3f6"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#526477", fontcolor="#344054", arrowsize=0.7];
+ admin [label="Администратор\n[Person]\nУправляет инфраструктурой", fillcolor="#dbeafe", color="#2563eb"];
+ sys [label="Система развёртывания и мониторинга\n[Software System]\nРазвёртывает, обновляет и регистрирует узлы,\nсобирает метрики и логи,\nобнаруживает неисправности и оповещает", fillcolor="#dbeafe", color="#2563eb", penwidth=2];
+ git [label="GitHub\n[External Software System]\nКод и конфигурации"];
+ p2p [label="Bitcoin / Cosmos Hub\n[External Software Systems]\nГлобальные P2P-сети"];
+ pub [label="Публичные RPC / API\n[External Software Systems]\nНезависимые источники высоты"];
+ tg [label="Telegram\n[External Software System]\nДоставка сообщений"];
+ admin -> sys [label="Запускает развёртывание;\nпросматривает метрики и логи"];
+ sys -> git [label="Получает версии\nкода и конфигураций"];
+ sys -> p2p [label="Синхронизирует\nуправляемые узлы"];
+ sys -> pub [label="Запрашивает\nэталонную высоту"];
+ sys -> tg [label="Отправляет\nоповещения"];
+ tg -> admin [label="Доставляет сообщения", constraint=false];
+ {rank=same; git;p2p;pub;tg;}
+}

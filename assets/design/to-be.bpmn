@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="To_Definitions" targetNamespace="https://example.org/blockchain-node-monitoring/bpmn">
+  <bpmn:process id="To_Process" name="TO-BE — автоматизированное развёртывание и сопровождение узла" isExecutable="false">
+    <bpmn:laneSet id="To_LaneSet">
+      <bpmn:lane id="To_admin" name="Администратор">
+        <bpmn:flowNodeRef>To_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_choose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_run</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_failure</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_failend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_diagnose</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="To_tools" name="Средства автоматизации и мониторинга">
+        <bpmn:flowNodeRef>To_execute</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_verify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_ok</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_timer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_collect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_evaluate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_notify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_send</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_end</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>To_successend</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="To_start" name="Запрос на операцию">
+      <bpmn:outgoing>To_flow1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="To_choose" name="Выбрать узел, операцию и параметры в Inventory">
+      <bpmn:incoming>To_flow1</bpmn:incoming>
+      <bpmn:outgoing>To_flow2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="To_run" name="Запустить нужный playbook или комплексный site.yml">
+      <bpmn:incoming>To_flow2</bpmn:incoming>
+      <bpmn:outgoing>To_flow3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="To_execute" name="Развернуть / обновить узел или компонент; либо зарегистрировать узел">
+      <bpmn:incoming>To_flow3</bpmn:incoming>
+      <bpmn:outgoing>To_flow4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="To_verify" name="Проверить результат, RPC и регистрацию мониторинга если применимо">
+      <bpmn:incoming>To_flow4</bpmn:incoming>
+      <bpmn:outgoing>To_flow5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="To_ok" name="Операция успешна?" gatewayDirection="Diverging">
+      <bpmn:incoming>To_flow5</bpmn:incoming>
+      <bpmn:outgoing>To_flow6</bpmn:outgoing>
+      <bpmn:outgoing>To_flow15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="To_failure" name="Получить отчёт об ошибке и выполнить диагностику">
+      <bpmn:incoming>To_flow6</bpmn:incoming>
+      <bpmn:outgoing>To_flow7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="To_failend" name="Операция не завершена">
+      <bpmn:incoming>To_flow7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="To_timer" name="Очередной цикл мониторинга">
+      <bpmn:outgoing>To_flow8</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="To_timer_def">
+        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">${monitoring_cycle}</bpmn:timeCycle>
+      </bpmn:timerEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="To_collect" name="Опросить узлы и публичные источники; собрать метрики и журналы">
+      <bpmn:incoming>To_flow8</bpmn:incoming>
+      <bpmn:outgoing>To_flow9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="To_evaluate" name="Проверить эталон, lag, RPC, пиры, ресурсы; оценить правила">
+      <bpmn:incoming>To_flow9</bpmn:incoming>
+      <bpmn:outgoing>To_flow10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="To_notify" name="Требуется уведомление?" gatewayDirection="Diverging">
+      <bpmn:incoming>To_flow10</bpmn:incoming>
+      <bpmn:outgoing>To_flow11</bpmn:outgoing>
+      <bpmn:outgoing>To_flow12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="To_send" name="Передать оповещение в Telegram через Alertmanager">
+      <bpmn:incoming>To_flow11</bpmn:incoming>
+      <bpmn:outgoing>To_flow13</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="To_diagnose" name="При получении уведомления: диагностика и принятие мер">
+      <bpmn:incoming>To_flow13</bpmn:incoming>
+      <bpmn:outgoing>To_flow14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="To_join" gatewayDirection="Converging">
+      <bpmn:incoming>To_flow12</bpmn:incoming>
+      <bpmn:incoming>To_flow14</bpmn:incoming>
+      <bpmn:outgoing>To_flow16</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="To_end" name="Цикл проверки завершён">
+      <bpmn:incoming>To_flow16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="To_successend" name="Операция завершена">
+      <bpmn:incoming>To_flow15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="To_flow1" sourceRef="To_start" targetRef="To_choose" />
+    <bpmn:sequenceFlow id="To_flow2" sourceRef="To_choose" targetRef="To_run" />
+    <bpmn:sequenceFlow id="To_flow3" sourceRef="To_run" targetRef="To_execute" />
+    <bpmn:sequenceFlow id="To_flow4" sourceRef="To_execute" targetRef="To_verify" />
+    <bpmn:sequenceFlow id="To_flow5" sourceRef="To_verify" targetRef="To_ok" />
+    <bpmn:sequenceFlow id="To_flow6" sourceRef="To_ok" targetRef="To_failure" name="Нет" />
+    <bpmn:sequenceFlow id="To_flow7" sourceRef="To_failure" targetRef="To_failend" />
+    <bpmn:sequenceFlow id="To_flow8" sourceRef="To_timer" targetRef="To_collect" />
+    <bpmn:sequenceFlow id="To_flow9" sourceRef="To_collect" targetRef="To_evaluate" />
+    <bpmn:sequenceFlow id="To_flow10" sourceRef="To_evaluate" targetRef="To_notify" />
+    <bpmn:sequenceFlow id="To_flow11" sourceRef="To_notify" targetRef="To_send" name="Да" />
+    <bpmn:sequenceFlow id="To_flow12" sourceRef="To_notify" targetRef="To_join" name="Нет" />
+    <bpmn:sequenceFlow id="To_flow13" sourceRef="To_send" targetRef="To_diagnose" />
+    <bpmn:sequenceFlow id="To_flow14" sourceRef="To_diagnose" targetRef="To_join" />
+    <bpmn:sequenceFlow id="To_flow15" sourceRef="To_ok" targetRef="To_successend" name="Да" />
+    <bpmn:sequenceFlow id="To_flow16" sourceRef="To_join" targetRef="To_end" />
+  </bpmn:process>
+  <bpmn:collaboration id="To_Collaboration">
+    <bpmn:participant id="To_Pool" name="Развёртывание и сопровождение" processRef="To_Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="To_Diagram">
+    <bpmndi:BPMNPlane id="To_Plane" bpmnElement="To_Collaboration">
+      <bpmndi:BPMNShape id="To_Pool_di" bpmnElement="To_Pool" isHorizontal="false">
+        <dc:Bounds x="20" y="77" width="1120" height="1290" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_admin_di" bpmnElement="To_admin" isHorizontal="false">
+        <dc:Bounds x="20" y="102" width="590" height="1265" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_tools_di" bpmnElement="To_tools" isHorizontal="false">
+        <dc:Bounds x="610" y="102" width="530" height="1265" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_start_di" bpmnElement="To_start">
+        <dc:Bounds x="391.0" y="123.0" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="438" y="132" width="188" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_choose_di" bpmnElement="To_choose">
+        <dc:Bounds x="290.0" y="185.0" width="240" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_run_di" bpmnElement="To_run">
+        <dc:Bounds x="290.0" y="285.0" width="240" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_execute_di" bpmnElement="To_execute">
+        <dc:Bounds x="730.0" y="278.0" width="240" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_verify_di" bpmnElement="To_verify">
+        <dc:Bounds x="730.0" y="379.0" width="240" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_ok_di" bpmnElement="To_ok" isMarkerVisible="true">
+        <dc:Bounds x="824.0" y="484.0" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="666" y="458" width="188" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_failure_di" bpmnElement="To_failure">
+        <dc:Bounds x="290.0" y="475.0" width="240" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_failend_di" bpmnElement="To_failend">
+        <dc:Bounds x="391.0" y="571.0" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="316" y="609" width="188" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_timer_di" bpmnElement="To_timer">
+        <dc:Bounds x="831.0" y="641.0" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="861" y="642" width="188" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_collect_di" bpmnElement="To_collect">
+        <dc:Bounds x="730.0" y="684.0" width="240" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_evaluate_di" bpmnElement="To_evaluate">
+        <dc:Bounds x="730.0" y="789.0" width="240" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_notify_di" bpmnElement="To_notify" isMarkerVisible="true">
+        <dc:Bounds x="824.0" y="909.0" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="666" y="891" width="188" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_send_di" bpmnElement="To_send">
+        <dc:Bounds x="730.0" y="999.0" width="240" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_diagnose_di" bpmnElement="To_diagnose">
+        <dc:Bounds x="290.0" y="999.0" width="240" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_join_di" bpmnElement="To_join" isMarkerVisible="true">
+        <dc:Bounds x="824.0" y="1114.0" width="52" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_end_di" bpmnElement="To_end">
+        <dc:Bounds x="831.0" y="1231.0" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="756" y="1271" width="188" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="To_successend_di" bpmnElement="To_successend">
+        <dc:Bounds x="831.0" y="571.0" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="756" y="609" width="188" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="To_flow1_di" bpmnElement="To_flow1">
+        <di:waypoint x="410" y="161" />
+        <di:waypoint x="410" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow2_di" bpmnElement="To_flow2">
+        <di:waypoint x="410" y="255" />
+        <di:waypoint x="410" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow3_di" bpmnElement="To_flow3">
+        <di:waypoint x="530" y="320" />
+        <di:waypoint x="730" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow4_di" bpmnElement="To_flow4">
+        <di:waypoint x="850" y="362" />
+        <di:waypoint x="850" y="379" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow5_di" bpmnElement="To_flow5">
+        <di:waypoint x="850" y="461" />
+        <di:waypoint x="850" y="484" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow6_di" bpmnElement="To_flow6">
+        <di:waypoint x="824" y="510" />
+        <di:waypoint x="530" y="510" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="657" y="480" width="36" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow7_di" bpmnElement="To_flow7">
+        <di:waypoint x="410" y="545" />
+        <di:waypoint x="410" y="571" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow8_di" bpmnElement="To_flow8">
+        <di:waypoint x="850" y="679" />
+        <di:waypoint x="850" y="684" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow9_di" bpmnElement="To_flow9">
+        <di:waypoint x="850" y="766" />
+        <di:waypoint x="850" y="789" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow10_di" bpmnElement="To_flow10">
+        <di:waypoint x="850" y="871" />
+        <di:waypoint x="850" y="909" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow11_di" bpmnElement="To_flow11">
+        <di:waypoint x="850" y="961" />
+        <di:waypoint x="850" y="999" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="852" y="967" width="36" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow12_di" bpmnElement="To_flow12">
+        <di:waypoint x="876" y="935" />
+        <di:waypoint x="1040" y="935" />
+        <di:waypoint x="1040" y="1140" />
+        <di:waypoint x="876" y="1140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="932" y="905" width="36" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow13_di" bpmnElement="To_flow13">
+        <di:waypoint x="730" y="1040" />
+        <di:waypoint x="530" y="1040" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow14_di" bpmnElement="To_flow14">
+        <di:waypoint x="410" y="1081" />
+        <di:waypoint x="410" y="1140" />
+        <di:waypoint x="824" y="1140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow15_di" bpmnElement="To_flow15">
+        <di:waypoint x="850" y="536" />
+        <di:waypoint x="850" y="571" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="855" y="542" width="36" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="To_flow16_di" bpmnElement="To_flow16">
+        <di:waypoint x="850" y="1166" />
+        <di:waypoint x="850" y="1231" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

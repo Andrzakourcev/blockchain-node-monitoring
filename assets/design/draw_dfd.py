@@ -1,0 +1,90 @@
+from pathlib import Path
+from xml.sax.saxutils import escape
+OUT=Path(__file__).parent
+W,H=1840,1210
+s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#475569"/></marker></defs><rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans, sans-serif" fill="#172b42">']
+def text(x,y,t,size=15,bold=False,anchor='middle',halo=False):
+ for i,line in enumerate(t.split('\n')):
+  a=f'x="{x}" y="{y+i*(size+4)}" font-size="{size}" text-anchor="{anchor}" font-weight="{600 if bold else 400}"'
+  if halo:s.append(f'<text {a} stroke="white" stroke-width="5" stroke-linejoin="round" fill="white">{escape(line)}</text>')
+  s.append(f'<text {a}>{escape(line)}</text>')
+def box(x,y,w,h,ident,name,detail='',kind='p',dup=False):
+ if kind=='p':
+  s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" stroke="#4571ae" stroke-width="1.7" fill="#edf4ff"/>')
+  s.append(f'<path d="M{x} {y+30} H{x+w}" stroke="#4571ae"/>')
+  text(x+12,y+21,ident,14,True,'start'); text(x+w/2,y+52,name,16,True)
+  if detail:text(x+w/2,y+77,detail,13)
+ elif kind=='e':
+  s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" stroke="#64748b" stroke-width="1.5" fill="#f1f5f9"/>')
+  if dup:s.append(f'<path d="M{x+7} {y} V{y+h}" stroke="#64748b"/>')
+  text(x+w/2,y+22,ident,13,True);text(x+w/2,y+44,name,15,True)
+ else:
+  s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#f0fdfa"/>')
+  s.append(f'<path d="M{x+w} {y} H{x} V{y+h} H{x+w} M{x+45} {y} V{y+h}" stroke="#0f766e" stroke-width="1.8" fill="none"/>')
+  text(x+22,y+25,ident,13,True);text(x+45+(w-45)/2,y+25,name,14,True)
+  if detail:text(x+45+(w-45)/2,y+45,detail,12)
+  if dup:s.append(f'<path d="M{x+6} {y} V{y+h}" stroke="#0f766e"/>')
+def edge(pts,label,x,y,anchor='middle',both=False):
+ p=' '.join(f'{a},{b}' for a,b in pts);s.append(f'<polyline points="{p}" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)" {"marker-start=\"url(#arr)\"" if both else ""}/>');text(x,y,label,12,False,anchor,True)
+text(W/2,36,'DFD — уровень 1. Потоки данных системы',25,True)
+text(W/2,62,'Автоматизированное развёртывание и централизованный мониторинг блокчейн-узлов',14)
+# deployment
+box(25,135,205,64,'E1','Администратор',kind='e');box(25,255,205,64,'E2','GitHub',kind='e')
+box(365,145,320,102,'P1','Управление развёртыванием','Ansible / Docker Compose')
+box(785,86,285,58,'D1','Конфигурации','YAML, версии, правила',kind='d')
+box(1170,145,330,102,'P2','Эксплуатация узлов','BTC / ATOM / экспортёры')
+box(1560,86,255,58,'D2','Данные узлов','Постоянные тома',kind='d')
+box(1560,250,255,64,'E3','P2P-сети BTC / ATOM',kind='e')
+edge([(230,155),(365,155)],'Параметры, операция',298,143)
+edge([(365,190),(230,190)],'Результат',298,181)
+edge([(230,280),(525,280),(525,247)],'Версионированный код',380,271)
+edge([(685,170),(920,170),(920,144)],'Настройки / регистрация',805,161)
+edge([(785,113),(610,113),(610,145)],'Конфигурация',700,104)
+edge([(685,215),(1170,215)],'Целевая конфигурация / версия',925,205)
+edge([(1170,237),(685,237)],'Статус запуска / проверки',925,254)
+edge([(1500,165),(1680,165),(1680,144)],'Чтение / запись',1580,156,both=True)
+edge([(1560,282),(1420,282),(1420,247)],'Блоки, сетевые сообщения',1545,272,both=True)
+# monitoring row
+box(1140,435,340,104,'P3','Нормализация блокчейн-метрик','Python-коллектор')
+box(1560,443,255,64,'E4','Публичные RPC / API',kind='e')
+box(785,458,285,58,'D3','Снимок метрик','Значения, время, валидность',kind='d')
+box(365,435,320,104,'P4','Сбор и хранение метрик','Prometheus')
+box(25,458,240,58,'D4','История метрик','Prometheus TSDB',kind='d')
+box(790,300,285,58,'D1','Конфигурации','Цели, интервалы',kind='d',dup=True)
+edge([(1235,247),(1235,435)],'Локальные RPC-данные',1247,385,'start')
+edge([(1280,247),(1280,393),(525,393),(525,435)],'Системные метрики (Node Exporter / cAdvisor)',900,384)
+edge([(1560,464),(1480,464)],'Высота / статус',1520,451)
+edge([(1480,493),(1560,493)],'Запрос',1520,510)
+edge([(1140,480),(1070,480)],'Снимок',1105,469)
+edge([(785,488),(685,488)],'Метрики',735,477)
+edge([(365,480),(265,480)],'Временные ряды',315,467)
+edge([(900,358),(900,370),(1180,370),(1180,435)],'Настройки опроса',1020,361)
+edge([(790,326),(565,326),(565,435)],'Цели сбора',685,317)
+# alert and log path
+box(365,660,320,102,'P5','Обнаружение и оповещение','Prometheus Rules / Alertmanager')
+box(25,678,240,64,'E5','Telegram',kind='e')
+box(790,660,285,58,'D1','Конфигурации','Правила и маршруты',kind='d',dup=True)
+box(1550,635,265,58,'D5','Локальные журналы','Файлы / stdout',kind='d')
+box(1140,820,340,102,'P6','Обработка журналов','Filebeat / Logstash')
+box(1550,830,265,58,'D1','Конфигурации','Настройки сбора логов',kind='d',dup=True)
+box(785,841,285,58,'D6','Индекс логов','Elasticsearch',kind='d')
+edge([(145,516),(145,590),(465,590),(465,660)],'История метрик',295,581)
+edge([(525,539),(525,660)],'Актуальные метрики',537,621,'start')
+edge([(790,688),(685,688)],'Правила',737,677)
+edge([(365,710),(265,710)],'Оповещения',315,699)
+edge([(1490,247),(1510,247),(1510,650),(1550,650)],'Логи узлов',1522,573,'start')
+edge([(1360,539),(1360,665),(1550,665)],'Логи коллектора',1455,656)
+edge([(1675,693),(1675,770),(1320,770),(1320,820)],'Журналы событий',1500,761)
+edge([(1550,857),(1480,857)],'Настройки',1515,846)
+edge([(1140,870),(1070,870)],'Документы',1105,859)
+# view row
+box(365,1005,320,102,'P7','Представление и анализ','Grafana / Kibana')
+box(25,1021,240,64,'E1','Администратор',kind='e',dup=True)
+box(790,1000,285,58,'D4','История метрик','Prometheus TSDB',kind='d',dup=True)
+edge([(265,1036),(365,1036)],'Запрос',315,1025)
+edge([(365,1070),(265,1070)],'Графики, логи',315,1090)
+edge([(790,1027),(685,1027)],'Метрики',737,1016)
+edge([(920,899),(920,950),(610,950),(610,1005)],'Документы журналов',760,941)
+text(25,1150,'Обозначения: E — внешняя сущность (прямоугольник); P — процесс (скруглённый блок); D — хранилище (открытый прямоугольник).',13,False,'start')
+text(25,1174,'Повторные E1, D1 и D4 — те же сущности/хранилища, продублированные для читаемости. Стрелки показывают данные, а не порядок запуска.',13,False,'start')
+s.append('</g></svg>');(OUT/'dfd-level1.svg').write_text(''.join(s),encoding='utf-8')
